@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720">
+  <rect width="960" height="720" fill="#242424"/>
+  <g fill="none" stroke="#a8a8a8" stroke-width="2" opacity=".7">
+    <path d="M80 640V260l320-180 480 180v380"/>
+    <path d="M80 260h800M400 80v560M160 640V320h240v320M520 640V320h280v320"/>
+    <path d="M200 640V360h160v280M560 640V360h200v280"/>
+  </g>
+  <g fill="#141414">
+    <rect x="0" y="638" width="960" height="82"/>
+  </g>
+  <text x="480" y="694" fill="#bdbdbd" font-family="monospace" font-size="18" text-anchor="middle" letter-spacing="5">ZAMEEN / PROPERTY</text>
+</svg>

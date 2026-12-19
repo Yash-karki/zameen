@@ -1,0 +1,493 @@
+/* =========================================
+   ARCHITECTURAL GRID
+========================================= */
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      var(--grid-line) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      var(--grid-line) 1px,
+      transparent 1px
+    );
+
+  background-size: 40px 40px;
+}
+
+.blueprint-grid-small {
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 20px 20px;
+}
+
+
+/* =========================================
+   ARCHITECTURAL FRAME
+========================================= */
+
+.blueprint-frame {
+  position: relative;
+  border: 1px solid var(--border);
+}
+
+.blueprint-frame::before,
+.blueprint-frame::after {
+  position: absolute;
+  content: "";
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.blueprint-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid white;
+  border-left: 1px solid white;
+}
+
+.blueprint-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid white;
+  border-right: 1px solid white;
+}
+
+
+/* =========================================
+   GLOBAL BLUEPRINT SVG
+========================================= */
+
+.blueprint-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.blueprint-svg path,
+.blueprint-svg line,
+.blueprint-svg polyline,
+.blueprint-svg rect {
+  vector-effect: non-scaling-stroke;
+}
+
+
+/* =========================================
+   ARCHITECTURAL MEASUREMENTS
+========================================= */
+
+.blueprint-measurement {
+  font-family:
+    var(--font-ibm-mono),
+    monospace;
+
+  font-size: 9px;
+  fill: #aaaaaa;
+  letter-spacing: 0.06em;
+}
+
+
+/* =========================================
+   ARCHITECTURAL IMAGES
+========================================= */
+
+.architectural-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.architectural-image img {
+  transition:
+    transform 700ms
+    cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.architectural-image:hover img {
+  transform: scale(1.04);
+}
+
+
+/* =========================================
+   ZAMEEN HERO
+========================================= */
+
+.zameen-hero {
+  position: relative;
+  background: var(--background);
+}
+
+.zameen-hero-sticky {
+  position: relative;
+
+  min-height:
+    calc(100svh - var(--navbar-height));
+
+  overflow: hidden;
+}
+
+
+/* =========================================
+   HERO BLUEPRINT CANVAS
+========================================= */
+
+.zameen-hero-animation {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.zameen-blueprint-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 700 / 560;
+}
+
+.zameen-blueprint-canvas > .blueprint-svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+}
+
+
+/* =========================================
+   CLEAN SVG INITIAL STATE
+
+   Hide entire construction groups before
+   JavaScript or GSAP initializes.
+========================================= */
+
+.zameen-blueprint-canvas [data-stage] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+
+/* =========================================
+   HERO SVG STROKE CORRECTION
+
+   Disable non-scaling strokes only for
+   the animated hero blueprint.
+
+   Other website blueprints remain unchanged.
+========================================= */
+
+.zameen-blueprint-canvas .blueprint-svg path,
+.zameen-blueprint-canvas .blueprint-svg line,
+.zameen-blueprint-canvas .blueprint-svg polyline,
+.zameen-blueprint-canvas .blueprint-svg polygon,
+.zameen-blueprint-canvas .blueprint-svg rect,
+.zameen-blueprint-canvas .blueprint-svg circle,
+.zameen-blueprint-canvas .blueprint-svg ellipse {
+  vector-effect: none;
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+}
+
+
+/* =========================================
+   INITIAL PLACEHOLDER
+========================================= */
+
+[data-blueprint-placeholder] {
+  opacity: 1;
+  visibility: visible;
+  user-select: none;
+}
+
+
+/* =========================================
+   DESKTOP SCROLL EXPERIENCE
+========================================= */
+
+/* =========================================
+   DESKTOP PINNED SCROLL EXPERIENCE
+========================================= */
+
+@media (min-width: 1024px) and (min-height: 720px) {
+  .zameen-hero {
+    position: relative;
+    height: auto;
+  }
+
+  .zameen-hero-sticky {
+    position: relative;
+
+    top: auto;
+
+    height: calc(
+      100svh - var(--navbar-height)
+    );
+
+    min-height: 0;
+
+    width: 100%;
+
+    overflow: hidden;
+  }
+
+  .zameen-blueprint-canvas {
+    max-height: calc(
+      100svh - var(--navbar-height) - 190px
+    );
+
+    width: 100%;
+  }
+}
+
+
+/* =========================================
+   MOBILE AND SHORT DESKTOP SCREENS
+
+   Show a complete architectural drawing
+   instead of forcing long sticky scrolling.
+========================================= */
+
+@media (max-width: 1023px), (max-height: 719px) {
+  .zameen-hero {
+    height: auto;
+  }
+
+  .zameen-hero-sticky {
+    position: relative;
+    top: auto;
+    height: auto;
+  }
+
+  .zameen-blueprint-canvas [data-stage] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  [data-blueprint-placeholder] {
+    display: none;
+  }
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .zameen-hero {
+    height: auto;
+  }
+
+  .zameen-hero-sticky {
+    position: relative;
+    top: auto;
+    height: auto;
+  }
+
+  .zameen-blueprint-canvas [data-stage] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  [data-blueprint-placeholder] {
+    display: none;
+  }
+
+  .scroll-indicator {
+    animation: none;
+  }
+
+  .architectural-image img {
+    transition: none;
+  }
+}
+
+/* =========================================
+   ZAMEEN PINNED ARCHITECTURAL SECTIONS
+========================================= */
+
+.zameen-pinned-section {
+  position: relative;
+  width: 100%;
+  background-color: var(--background);
+}
+
+.zameen-pinned-drawing {
+  position: relative;
+  min-width: 0;
+}
+
+.zameen-pinned-drawing .blueprint-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+
+/* =========================================
+   SVG STROKE CORRECTIONS
+========================================= */
+
+.zameen-pinned-drawing .blueprint-svg path,
+.zameen-pinned-drawing .blueprint-svg line,
+.zameen-pinned-drawing .blueprint-svg rect,
+.zameen-pinned-drawing .blueprint-svg circle,
+.zameen-pinned-drawing .blueprint-svg ellipse,
+.zameen-pinned-drawing .blueprint-svg polygon,
+.zameen-pinned-drawing .blueprint-svg polyline {
+  vector-effect: none;
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+}
+
+
+/* =========================================
+   DESKTOP PINNED SECTIONS
+========================================= */
+
+@media
+  (min-width: 1024px)
+  and (min-height: 720px)
+  and (prefers-reduced-motion: no-preference) {
+
+  .zameen-pinned-section {
+    min-height: calc(
+      100svh - var(--navbar-height)
+    );
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+
+  /* About section */
+
+  .zameen-about-section
+  .zameen-pinned-drawing {
+    padding: clamp(16px, 2vw, 32px);
+  }
+
+  .zameen-about-section
+  .blueprint-svg {
+    max-height: calc(
+      100svh -
+      var(--navbar-height) -
+      180px
+    );
+
+    margin-inline: auto;
+  }
+
+
+  /* Services section */
+
+  .zameen-services-section {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .zameen-services-section
+  .architectural-heading {
+    font-size: clamp(40px, 4vw, 64px);
+  }
+
+  .zameen-services-grid {
+    margin-top: 24px;
+    gap: clamp(24px, 4vw, 64px);
+  }
+
+  .zameen-services-section
+  .zameen-pinned-drawing {
+    padding: clamp(12px, 1.5vw, 24px);
+  }
+
+  .zameen-services-section
+  .zameen-building-blueprint {
+    max-height: calc(
+      100svh -
+      var(--navbar-height) -
+      300px
+    );
+
+    margin-inline: auto;
+  }
+
+  .zameen-services-list
+  .zameen-service-row {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .zameen-services-list
+  .zameen-service-row h3 {
+    margin-top: 4px;
+    font-size: 27px;
+    line-height: 1.1;
+  }
+
+  .zameen-services-list
+  .zameen-service-row p {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE AND COMPACT SCREENS
+========================================= */
+
+@media
+  (max-width: 1023px),
+  (max-height: 719px) {
+
+  .zameen-pinned-section {
+    display: block;
+    min-height: auto;
+    height: auto;
+  }
+
+  .zameen-pinned-drawing
+  .blueprint-svg {
+    max-height: none;
+  }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .zameen-pinned-section {
+    min-height: auto;
+    height: auto;
+  }
+
+  .zameen-pinned-drawing
+  .blueprint-svg {
+    max-height: none;
+  }
+
+}

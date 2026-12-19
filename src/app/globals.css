@@ -1,0 +1,146 @@
+@import "tailwindcss";
+@import "../styles/blueprint.css";
+@import "../styles/animations.css";
+
+:root {
+  --background: #141414;
+  --surface: #1c1c1c;
+  --surface-light: #242424;
+  --foreground: #ffffff;
+  --text-secondary: #b0b0b0;
+  --text-muted: #858585;
+  --border: rgba(255, 255, 255, 0.12);
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --blueprint-line: rgba(255, 255, 255, 0.85);
+  --navbar-height: 88px;
+  --container-width: 1440px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --font-sans: var(--font-manrope);
+  --font-serif: var(--font-cormorant);
+  --font-mono: var(--font-ibm-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  scroll-padding-top: var(--navbar-height);
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-manrope), Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 5px;
+}
+
+::selection {
+  background: #ffffff;
+  color: #141414;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.section-padding {
+  padding-block: clamp(64px, 9vw, 128px);
+}
+
+.section-divider {
+  border-top: 1px solid var(--border);
+}
+
+.architectural-heading {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(42px, 5vw, 76px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.architectural-label {
+  font-family: var(--font-ibm-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.form-field {
+  width: 100%;
+  min-height: 50px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: white;
+  padding: 14px 16px;
+  border-radius: 0;
+}
+
+.form-field::placeholder {
+  color: var(--text-muted);
+}
+
+.form-field:focus {
+  outline: none;
+  border-color: #ffffff;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --navbar-height: 76px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

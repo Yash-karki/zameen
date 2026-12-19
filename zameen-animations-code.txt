@@ -1,0 +1,3246 @@
+﻿
+==================================================
+FILE: D:\zameen\frontend\src\sections\home\AboutSection.tsx
+==================================================
+
+import { ArrowUpRight } from "lucide-react";
+
+import Container from "@/components/ui/Container";
+import SectionHeading from "@/components/ui/SectionHeading";
+import Button from "@/components/ui/Button";
+
+import FloorPlan from "@/components/architectural/FloorPlan";
+import DrawSVG from "@/components/animations/DrawSVG";
+import ScrollReveal from "@/components/animations/ScrollReveal";
+
+export default function AboutSection() {
+  return (
+    <section
+      id="about"
+      className="blueprint-grid section-padding section-divider"
+    >
+      <Container className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+        <div className="blueprint-frame p-6 md:p-10">
+          <DrawSVG>
+            <FloorPlan />
+          </DrawSVG>
+        </div>
+
+        <ScrollReveal>
+          <SectionHeading
+            number="05"
+            eyebrow="About ZAMEEN"
+            title="More than just property."
+          />
+
+          <div className="mt-7 space-y-5 text-sm leading-8 text-white/60 md:text-base">
+            <p>
+              Every remarkable space begins with a
+              vision. At ZAMEEN, we believe real estate
+              is about more than buildings, locations
+              and transactions.
+            </p>
+
+            <p>
+              It is about discovering places where
+              people belong, businesses grow and
+              ambitions take shape.
+            </p>
+
+            <p>
+              Our approach brings together thoughtful
+              property selection, clear communication
+              and an understanding of what matters to
+              you.
+            </p>
+          </div>
+
+          <Button
+            href="/#contact"
+            variant="outline"
+            className="mt-8"
+          >
+            Discover ZAMEEN
+
+            <ArrowUpRight size={17} strokeWidth={1.3} />
+          </Button>
+        </ScrollReveal>
+      </Container>
+    </section>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\sections\home\ContactCTA.tsx
+==================================================
+
+import Container from "@/components/ui/Container";
+import SectionLabel from "@/components/ui/SectionLabel";
+
+import ContactForm from "@/sections/contact/ContactForm";
+import BlueprintGrid from "@/components/architectural/BlueprintGrid";
+
+export default function ContactCTA() {
+  return (
+    <section
+      id="contact"
+      className="section-padding section-divider relative overflow-hidden"
+    >
+      <BlueprintGrid />
+
+      <Container className="relative grid gap-12 lg:grid-cols-2 lg:gap-24">
+        <div>
+          <SectionLabel number="10">
+            Start Your Journey
+          </SectionLabel>
+
+          <h2 className="mt-6 font-serif text-[clamp(55px,7vw,100px)] leading-[0.95] tracking-tight">
+            Your next
+            <br />
+
+            landmark
+            <br />
+
+            starts here.
+          </h2>
+
+          <p className="mt-8 max-w-md text-sm leading-8 text-white/55 md:text-base">
+            Whether you are looking for your first
+            home, your next investment or a space
+            for your business, start with a
+            conversation.
+          </p>
+
+          <div className="mt-12 border-t border-white/15 pt-5">
+            <span className="architectural-label">
+              Every landmark begins with a line.
+            </span>
+          </div>
+        </div>
+
+        <div className="blueprint-frame bg-[#191919] p-6 md:p-10">
+          <h3 className="mb-7 font-serif text-4xl">
+            Let's talk property.
+          </h3>
+
+          <ContactForm />
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\sections\home\FeaturedProjects.tsx
+==================================================
+
+import Container from "@/components/ui/Container";
+import SectionHeading from "@/components/ui/SectionHeading";
+import ProjectGrid from "@/components/project/ProjectGrid";
+
+import { projects } from "@/data/projects";
+
+export default function FeaturedProjects() {
+  return (
+    <section
+      id="projects"
+      className="section-padding section-divider bg-[#191919]"
+    >
+      <Container>
+        <SectionHeading
+          number="07"
+          eyebrow="Featured Projects"
+          title="Vision. Designed."
+          description="Explore architectural concepts that bring together contemporary design, functionality and thoughtful living."
+        />
+
+        <div className="mt-12">
+          <ProjectGrid projects={projects} />
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\sections\home\FeaturedProperties.tsx
+==================================================
+
+"use client";
+
+import { useEffect, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+
+import Container from "@/components/ui/Container";
+import SectionHeading from "@/components/ui/SectionHeading";
+import Button from "@/components/ui/Button";
+
+import PropertyFilters from "@/components/property/PropertyFilters";
+import PropertyGrid from "@/components/property/PropertyGrid";
+
+import { properties } from "@/data/properties";
+
+export default function FeaturedProperties() {
+  const [activeType, setActiveType] = useState("All");
+  const [showAll, setShowAll] = useState(false);
+
+  useEffect(() => {
+    function syncCategory() {
+      const params = new URLSearchParams(
+        window.location.search
+      );
+
+      const type = params.get("type");
+
+      if (
+        type &&
+        ["Villa", "Apartment", "Commercial", "Plot"].includes(
+          type
+        )
+      ) {
+        setActiveType(type);
+        setShowAll(true);
+      } else {
+        setActiveType("All");
+        setShowAll(false);
+      }
+    }
+
+    syncCategory();
+
+    window.addEventListener("popstate", syncCategory);
+    window.addEventListener("hashchange", syncCategory);
+
+    return () => {
+      window.removeEventListener(
+        "popstate",
+        syncCategory
+      );
+
+      window.removeEventListener(
+        "hashchange",
+        syncCategory
+      );
+    };
+  }, []);
+
+  const filteredProperties = properties.filter(
+    (property) => {
+      const matchesType =
+        activeType === "All" ||
+        property.type === activeType;
+
+      const matchesFeatured =
+        showAll ||
+        activeType !== "All" ||
+        property.featured;
+
+      return matchesType && matchesFeatured;
+    }
+  );
+
+  return (
+    <section
+      id="properties"
+      className="section-padding section-divider"
+    >
+      <Container>
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <SectionHeading
+            number="04"
+            eyebrow="Featured Properties"
+            title="Beyond the ordinary."
+            description="Explore a collection of distinctive spaces designed around the way you want to live and work."
+          />
+
+          <Button
+            variant="outline"
+            onClick={() => {
+              setActiveType("All");
+              setShowAll(!showAll);
+            }}
+          >
+            {showAll
+              ? "Featured Properties"
+              : "View All Properties"}
+
+            <ArrowUpRight size={17} strokeWidth={1.3} />
+          </Button>
+        </div>
+
+        <div className="mb-8 mt-10">
+          <PropertyFilters
+            activeType={activeType}
+            onChange={setActiveType}
+          />
+        </div>
+
+        <PropertyGrid
+          properties={filteredProperties}
+        />
+      </Container>
+    </section>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\sections\home\Hero.tsx
+==================================================
+
+import Container from "@/components/ui/Container";
+import BlueprintGrid from "@/components/architectural/BlueprintGrid";
+
+import HeroContent from "./HeroContent";
+import HeroAnimation from "./HeroAnimation";
+
+export default function Hero() {
+  return (
+    <section
+      data-hero
+      id="home"
+      className="zameen-hero relative"
+    >
+      <div className="zameen-hero-sticky relative flex flex-col">
+
+        {/* Architectural background */}
+        <BlueprintGrid />
+
+        {/* Main hero content */}
+        <Container className="relative z-10 grid flex-1 items-center gap-12 py-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8 lg:py-8">
+
+          {/* Left side */}
+          <HeroContent />
+
+          {/* Right side */}
+          <HeroAnimation />
+
+        </Container>
+
+        {/* Bottom architectural information */}
+        <Container className="relative z-10">
+
+          <div className="flex items-center justify-between gap-4 border-t border-white/10 py-5">
+
+            <span className="architectural-label">
+              Buy / Sell / Rent / Invest
+            </span>
+
+            <span className="hidden font-mono text-[10px] tracking-widest text-white/40 sm:block">
+              ZAMEEN — ESTATE / 001
+            </span>
+
+          </div>
+
+        </Container>
+
+      </div>
+    </section>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\sections\home\HeroAnimation.tsx
+==================================================
+
+"use client";
+
+import { useRef, useState } from "react";
+
+import HouseBlueprint from "@/components/architectural/HouseBlueprint";
+
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+
+const stages = [
+  {
+    id: "foundation",
+    label: "Foundation",
+    duration: 1.4,
+  },
+  {
+    id: "ground",
+    label: "Ground Floor",
+    duration: 1.6,
+  },
+  {
+    id: "slab",
+    label: "Structural Slab",
+    duration: 0.8,
+  },
+  {
+    id: "upper",
+    label: "First Floor",
+    duration: 1.5,
+  },
+  {
+    id: "roof",
+    label: "Roof Structure",
+    duration: 1.2,
+  },
+  {
+    id: "openings",
+    label: "Windows & Doors",
+    duration: 1.8,
+  },
+  {
+    id: "details",
+    label: "Architectural Details",
+    duration: 1.4,
+  },
+  {
+    id: "measurements",
+    label: "Final Measurements",
+    duration: 0.8,
+  },
+];
+
+export default function HeroAnimation() {
+  const animationRef = useRef<HTMLDivElement>(null);
+
+  const [progress, setProgress] = useState(0);
+
+  const [activeStage, setActiveStage] = useState("Ready to Build");
+
+  useGSAP(
+    () => {
+      const root = animationRef.current;
+
+      if (!root) return;
+
+      const hero = root.closest<HTMLElement>("[data-hero]");
+
+      if (!hero) return;
+
+      const canvas = root.querySelector<HTMLElement>("[data-blueprint-canvas]");
+
+      const placeholder = root.querySelector<HTMLElement>(
+        "[data-blueprint-placeholder]",
+      );
+
+      const stageGroups = root.querySelectorAll<SVGGElement>("[data-stage]");
+
+      if (!canvas || !placeholder) return;
+
+      const media = gsap.matchMedia();
+
+      media.add(
+        {
+          desktop: "(min-width: 1024px) and (min-height: 720px)",
+
+          compact: "(max-width: 1023px), (max-height: 719px)",
+
+          reducedMotion: "(prefers-reduced-motion: reduce)",
+        },
+
+        (context) => {
+          const conditions = context.conditions;
+
+          if (!conditions) return;
+
+          /*
+           * Mobile, short desktop screens
+           * and reduced-motion accessibility.
+           */
+
+          if (conditions.compact || conditions.reducedMotion) {
+            gsap.set(stageGroups, {
+              autoAlpha: 1,
+            });
+
+            gsap.set(placeholder, {
+              autoAlpha: 0,
+            });
+
+            setProgress(100);
+            setActiveStage("Structure Complete");
+
+            return;
+          }
+
+          /*
+           * Reset animation state.
+           */
+
+          setProgress(0);
+          setActiveStage("Ready to Build");
+
+          gsap.set(stageGroups, {
+            autoAlpha: 0,
+          });
+
+          gsap.set(placeholder, {
+            autoAlpha: 1,
+          });
+
+          /*
+           * Main construction timeline.
+           */
+
+          const timeline = gsap.timeline({
+            paused: true,
+
+            defaults: {
+              ease: "none",
+            },
+
+            onUpdate: function () {
+              const rawProgress = this.progress();
+
+              const percentage =
+                rawProgress >= 1 ? 100 : Math.floor(rawProgress * 100);
+
+              setProgress(percentage);
+
+              if (rawProgress <= 0) {
+                setActiveStage("Ready to Build");
+                return;
+              }
+
+              if (rawProgress >= 1) {
+                setActiveStage("Structure Complete");
+                return;
+              }
+
+              const currentTime = this.time();
+
+              let currentStage = "Initializing";
+
+              for (const stage of stages) {
+                const labelTime = this.labels[stage.id];
+
+                if (labelTime !== undefined && currentTime >= labelTime) {
+                  currentStage = stage.label;
+                }
+              }
+
+              setActiveStage(currentStage);
+            },
+          });
+
+          /*
+           * Fade out the initial placeholder
+           * before drawing the foundation.
+           */
+
+          timeline.to(placeholder, {
+            autoAlpha: 0,
+            duration: 0.35,
+            ease: "power1.out",
+          });
+
+          /*
+           * Build the house stage by stage.
+           */
+
+          stages.forEach((stage) => {
+            const group = root.querySelector<SVGGElement>(
+              `[data-stage="${stage.id}"]`,
+            );
+
+            if (!group) return;
+
+            timeline.addLabel(stage.id);
+
+            /*
+             * Measurement labels, crosshairs
+             * and dimension lines appear together.
+             */
+
+            if (stage.id === "measurements") {
+              timeline.to(group, {
+                autoAlpha: 1,
+                duration: stage.duration,
+                ease: "power1.out",
+              });
+
+              return;
+            }
+
+            const elements = group.querySelectorAll<SVGGeometryElement>(
+              "path, line, polyline, polygon, rect, circle, ellipse",
+            );
+
+            const drawable: SVGGeometryElement[] = [];
+
+            const fadeElements: SVGGeometryElement[] = [];
+
+            elements.forEach((element) => {
+              const length = element.getTotalLength();
+
+              const existingDash = element.getAttribute("stroke-dasharray");
+
+              /*
+               * Preserve original dashed lines.
+               * Do not animate their dash lengths.
+               */
+
+              if (length <= 0 || (existingDash && existingDash !== "none")) {
+                gsap.set(element, {
+                  visibility: "hidden",
+                });
+
+                fadeElements.push(element);
+
+                return;
+              }
+
+              /*
+               * Hide every drawable path
+               * until its individual animation starts.
+               */
+
+              gsap.set(element, {
+                strokeDasharray: `${length} ${length}`,
+                strokeDashoffset: length,
+                strokeLinecap: "butt",
+                visibility: "hidden",
+              });
+
+              drawable.push(element);
+            });
+
+            /*
+             * Reveal only the current group.
+             */
+
+            timeline.set(group, {
+              autoAlpha: 1,
+            });
+
+            /*
+             * Give every stage its own duration.
+             * Longer groups do not dominate
+             * the entire scroll animation.
+             */
+
+            const lineDuration = stage.duration / Math.max(drawable.length, 1);
+
+            drawable.forEach((element) => {
+              timeline.set(element, {
+                visibility: "visible",
+              });
+
+              timeline.to(element, {
+                strokeDashoffset: 0,
+                duration: lineDuration,
+                ease: "none",
+              });
+            });
+
+            /*
+             * Reveal decorative construction lines
+             * without replacing their original dashes.
+             */
+
+            if (fadeElements.length) {
+              timeline.set(fadeElements, {
+                visibility: "visible",
+              });
+            }
+          });
+
+          /*
+           * Attach the completed timeline
+           * to the outer hero scroll area.
+           */
+
+          const pinnedSection = hero.querySelector<HTMLElement>(
+            ".zameen-hero-sticky",
+          );
+
+          if (!pinnedSection) return;
+
+          const trigger = ScrollTrigger.create({
+            animation: timeline,
+
+            trigger: hero,
+
+            pin: pinnedSection,
+
+            pinSpacing: true,
+
+            start: () => {
+              const navbarHeight =
+                parseFloat(
+                  getComputedStyle(document.documentElement).getPropertyValue(
+                    "--navbar-height",
+                  ),
+                ) || 88;
+
+              return `top top+=${navbarHeight}`;
+            },
+
+            end: () => `+=${Math.max(window.innerHeight * 2, 2400)}`,
+
+            scrub: true,
+
+            anticipatePin: 1,
+
+            invalidateOnRefresh: true,
+
+            markers: false,
+          });
+
+          return () => {
+            trigger.kill();
+            timeline.kill();
+          };
+        },
+      );
+
+      return () => {
+        media.revert();
+      };
+    },
+
+    {
+      scope: animationRef,
+    },
+  );
+
+  return (
+    <div
+      ref={animationRef}
+      className="zameen-hero-animation relative w-full min-w-0"
+    >
+      {/* Drawing header */}
+
+      <div className="mb-4 flex items-center justify-between gap-4 font-mono text-[9px] uppercase tracking-widest text-white/40 sm:text-[10px]">
+        <span>Drawing No. 001</span>
+
+        <span>Perspective / 01</span>
+      </div>
+
+      {/* Main blueprint canvas */}
+
+      <div data-blueprint-canvas className="zameen-blueprint-canvas relative">
+        {/* Existing house geometry */}
+
+        <HouseBlueprint />
+
+        {/* Clean initial placeholder */}
+
+        <div
+          data-blueprint-placeholder
+          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center"
+          aria-hidden="true"
+        >
+          {/* Minimal architectural crosshair */}
+
+          <div className="relative mb-7 h-12 w-12">
+            <span className="absolute left-0 top-0 h-3 w-3 border-l border-t border-white/25" />
+
+            <span className="absolute right-0 top-0 h-3 w-3 border-r border-t border-white/25" />
+
+            <span className="absolute bottom-0 left-0 h-3 w-3 border-b border-l border-white/25" />
+
+            <span className="absolute bottom-0 right-0 h-3 w-3 border-b border-r border-white/25" />
+
+            <span className="absolute left-1/2 top-1/2 h-px w-4 -translate-x-1/2 bg-white/40" />
+
+            <span className="absolute left-1/2 top-1/2 h-4 w-px -translate-y-1/2 bg-white/40" />
+          </div>
+
+          {/* Initial text */}
+
+          <span className="text-center font-mono text-[10px] uppercase tracking-[0.25em] text-white/45">
+            Architectural Study / 001
+          </span>
+
+          <span className="mt-3 font-mono text-[9px] uppercase tracking-[0.2em] text-white/30">
+            Scroll to Build
+          </span>
+
+          {/* Scroll arrow */}
+
+          <svg
+            width="16"
+            height="30"
+            viewBox="0 0 16 30"
+            fill="none"
+            className="scroll-indicator mt-6 text-white/35"
+          >
+            <path
+              d="M8 0V27M2 21L8 27L14 21"
+              stroke="currentColor"
+              strokeWidth="1"
+            />
+          </svg>
+        </div>
+      </div>
+
+      {/* Construction progress */}
+
+      <div className="mt-4 border-t border-white/15 pt-5">
+        <div className="flex items-center justify-between gap-4">
+          <span className="font-mono text-[10px] uppercase tracking-widest text-white/50">
+            {activeStage}
+          </span>
+
+          <span className="font-mono text-sm tabular-nums text-white">
+            {String(progress).padStart(2, "0")}%
+          </span>
+        </div>
+
+        {/* Progress bar */}
+
+        <div
+          className="mt-4 h-px w-full overflow-hidden bg-white/15"
+          role="progressbar"
+          aria-label="House drawing progress"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={progress}
+        >
+          <div
+            className="h-full bg-white"
+            style={{
+              width: `${progress}%`,
+            }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+==================================================
+FILE: D:\zameen\frontend\src\sections\home\HeroContent.tsx
+==================================================
+
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+
+import Button from "@/components/ui/Button";
+import SectionLabel from "@/components/ui/SectionLabel";
+
+export default function HeroContent() {
+  return (
+    <div className="relative z-10">
+      <SectionLabel number="01">
+        Real Estate. Redefined.
+      </SectionLabel>
+
+      <h1 className="mt-7 font-serif text-[clamp(58px,6.5vw,108px)] font-medium leading-[0.91] tracking-[-0.045em]">
+        From Lines
+        <br />
+
+        <span className="text-white/90">
+          to Landmarks.
+        </span>
+      </h1>
+
+      <p className="mt-8 max-w-[440px] text-sm leading-7 text-[#b0b0b0] md:text-base md:leading-8">
+        Discover exceptional properties, meaningful
+        investments and spaces built for your future.
+        Your next address begins with ZAMEEN.
+      </p>
+
+      <div className="mt-9 flex flex-wrap gap-3 ">
+        <Button href="/#properties" className="text-black">
+          Explore Properties
+
+          <ArrowUpRight
+            size={17}
+            strokeWidth={1.5}
+          />
+        </Button>
+
+        <Button
+          href="/#contact"
+          variant="outline"
+        >
+          Contact Us
+        </Button>
+      </div>
+
+      <div className="mt-12 hidden items-center gap-4 lg:flex">
+        <div className="flex size-10 items-center justify-center border border-white/20 ">
+          <ArrowDownRight
+            size={18}
+            strokeWidth={1}
+            className="scroll-indicator"
+          />
+        </div>
+
+        <span className="architectural-label">
+          Scroll to build
+        </span>
+      </div>
+    </div>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\sections\home\PropertyCategories.tsx
+==================================================
+
+import Link from "next/link";
+
+import {
+  ArrowUpRight,
+  Building2,
+  House,
+  LandPlot,
+  Building,
+} from "lucide-react";
+
+import Container from "@/components/ui/Container";
+import SectionHeading from "@/components/ui/SectionHeading";
+import AnimatedBorder from "@/components/animations/AnimatedBorder";
+import ScrollReveal from "@/components/animations/ScrollReveal";
+
+import { categories } from "@/data/categories";
+
+const icons = {
+  building: Building2,
+  house: House,
+  office: Building,
+  land: LandPlot,
+};
+
+export default function PropertyCategories() {
+  return (
+    <section className="blueprint-grid section-padding section-divider">
+      <Container>
+        <SectionHeading
+          number="03"
+          eyebrow="Explore by Category"
+          title="Spaces for every vision."
+        />
+
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {categories.map((category, index) => {
+            const Icon = icons[category.icon];
+
+            return (
+              <ScrollReveal
+                key={category.id}
+                delay={index * 0.08}
+              >
+                <AnimatedBorder className="h-full bg-[#141414]">
+                  <Link
+                    href={`/?type=${encodeURIComponent(category.type)}#properties`}
+                    className="block min-h-[280px] p-7"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs text-white/35">
+                        / {category.id}
+                      </span>
+
+                      <ArrowUpRight
+                        size={20}
+                        strokeWidth={1.2}
+                      />
+                    </div>
+
+                    <Icon
+                      size={58}
+                      strokeWidth={0.8}
+                      className="mt-9"
+                    />
+
+                    <h3 className="mt-7 font-serif text-3xl">
+                      {category.title}
+                    </h3>
+
+                    <p className="mt-3 text-sm leading-6 text-white/50">
+                      {category.description}
+                    </p>
+                  </Link>
+                </AnimatedBorder>
+              </ScrollReveal>
+            );
+          })}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\sections\home\PropertySearchSection.tsx
+==================================================
+
+"use client";
+
+import { useState } from "react";
+
+import Container from "@/components/ui/Container";
+import SectionHeading from "@/components/ui/SectionHeading";
+import PropertySearch, {
+  type SearchFilters,
+} from "@/components/property/PropertySearch";
+
+import PropertyGrid from "@/components/property/PropertyGrid";
+import { properties } from "@/data/properties";
+
+export default function PropertySearchSection() {
+  const [filters, setFilters] =
+    useState<SearchFilters | null>(null);
+
+  const results = filters
+    ? properties.filter((property) => {
+        return (
+          property.purpose === filters.purpose &&
+          (!filters.city ||
+            property.city === filters.city) &&
+          (!filters.type ||
+            property.type === filters.type) &&
+          (!filters.budget ||
+            property.price <= Number(filters.budget))
+        );
+      })
+    : [];
+
+  return (
+    <section
+      id="property-search"
+      className="section-padding section-divider"
+    >
+      <Container>
+        <SectionHeading
+          number="02"
+          eyebrow="Property Finder"
+          title="Your next address awaits."
+          description="Explore properties that align with your lifestyle, ambitions and future plans."
+        />
+
+        <div className="mt-10">
+          <PropertySearch onSearch={setFilters} />
+        </div>
+
+        {filters && (
+          <div className="mt-10">
+            <div className="mb-6 flex items-center justify-between gap-4">
+              <p
+                role="status"
+                className="text-sm text-white/65"
+              >
+                {results.length} matching properties
+              </p>
+
+              <button
+                type="button"
+                onClick={() => setFilters(null)}
+                className="text-xs underline underline-offset-4"
+              >
+                Clear results
+              </button>
+            </div>
+
+            <PropertyGrid properties={results} />
+          </div>
+        )}
+      </Container>
+    </section>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\sections\home\ServicesSection.tsx
+==================================================
+
+import Link from "next/link";
+
+import {
+  ArrowUpRight,
+  House,
+  KeyRound,
+  Handshake,
+  ChartNoAxesCombined,
+} from "lucide-react";
+
+import Container from "@/components/ui/Container";
+import SectionHeading from "@/components/ui/SectionHeading";
+
+import BuildingBlueprint from "@/components/architectural/BuildingBlueprint";
+import ScrollReveal from "@/components/animations/ScrollReveal";
+
+import { services } from "@/data/services";
+
+const icons = {
+  buy: House,
+  sell: Handshake,
+  rent: KeyRound,
+  invest: ChartNoAxesCombined,
+};
+
+export default function ServicesSection() {
+  return (
+    <section
+      id="services"
+      className="section-padding section-divider"
+    >
+      <Container>
+        <SectionHeading
+          number="06"
+          eyebrow="Our Expertise"
+          title="Building possibilities."
+          description="Real estate solutions designed around every stage of your property journey."
+        />
+
+        <div className="mt-14 grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="blueprint-grid blueprint-frame p-8">
+            <BuildingBlueprint floors={6} />
+          </div>
+
+          <div>
+            {services.map((service, index) => {
+              const Icon =
+                icons[service.icon as keyof typeof icons];
+
+              return (
+                <ScrollReveal
+                  key={service.id}
+                  delay={index * 0.06}
+                >
+                  <Link
+                    href="/#contact"
+                    className="group grid grid-cols-[auto_1fr_auto] items-start gap-5 border-b border-white/15 py-8"
+                  >
+                    <Icon
+                      size={32}
+                      strokeWidth={1}
+                      className="mt-1"
+                    />
+
+                    <div>
+                      <span className="architectural-label">
+                        Service / {service.id}
+                      </span>
+
+                      <h3 className="mt-2 font-serif text-3xl">
+                        {service.title}
+                      </h3>
+
+                      <p className="mt-3 text-sm leading-7 text-white/50">
+                        {service.description}
+                      </p>
+                    </div>
+
+                    <ArrowUpRight
+                      size={22}
+                      strokeWidth={1}
+                      className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
+                    />
+                  </Link>
+                </ScrollReveal>
+              );
+            })}
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\sections\home\StatisticsSection.tsx
+==================================================
+
+import Container from "@/components/ui/Container";
+import Counter from "@/components/animations/Counter";
+
+import { properties } from "@/data/properties";
+import { categories } from "@/data/categories";
+import { services } from "@/data/services";
+
+export default function StatisticsSection() {
+  const statistics = [
+    {
+      value: properties.length,
+      label: "Property Listings",
+    },
+    {
+      value: categories.length,
+      label: "Property Categories",
+    },
+    {
+      value: new Set(
+        properties.map((property) => property.city)
+      ).size,
+      label: "Locations",
+    },
+    {
+      value: services.length,
+      label: "Real Estate Services",
+    },
+  ];
+
+  return (
+    <section className="blueprint-grid section-divider py-16 md:py-20">
+      <Container>
+        <div className="grid grid-cols-2 gap-px border border-white/15 bg-white/15 lg:grid-cols-4">
+          {statistics.map((statistic, index) => (
+            <div
+              key={statistic.label}
+              className="relative bg-[#141414] px-6 py-10 md:px-10"
+            >
+              <span className="absolute right-4 top-4 font-mono text-[10px] text-white/30">
+                / 0{index + 1}
+              </span>
+
+              <Counter
+                value={statistic.value}
+                className="font-serif text-6xl md:text-7xl"
+              />
+
+              <p className="mt-3 text-xs uppercase tracking-widest text-white/50">
+                {statistic.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\sections\home\TestimonialSection.tsx
+==================================================
+
+import { Quote } from "lucide-react";
+
+import Container from "@/components/ui/Container";
+import SectionHeading from "@/components/ui/SectionHeading";
+
+import { testimonials } from "@/data/testimonials";
+
+export default function TestimonialsSection() {
+  if (testimonials.length === 0) {
+    return null;
+  }
+
+  return (
+    <section className="section-padding section-divider bg-[#191919]">
+      <Container>
+        <SectionHeading
+          number="09"
+          eyebrow="Client Experiences"
+          title="Stories behind the spaces."
+        />
+
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {testimonials.map((testimonial) => (
+            <article
+              key={testimonial.id}
+              className="blueprint-frame p-8"
+            >
+              <Quote
+                size={35}
+                strokeWidth={1}
+                className="text-white/50"
+              />
+
+              <blockquote className="mt-6 font-serif text-2xl leading-relaxed">
+                {testimonial.quote}
+              </blockquote>
+
+              <div className="mt-8 border-t border-white/15 pt-5">
+                <p className="font-medium">
+                  {testimonial.name}
+                </p>
+
+                <p className="mt-1 text-xs text-white/50">
+                  {testimonial.designation}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\sections\home\WhyChooseUs.tsx
+==================================================
+
+import {
+  Compass,
+  FileCheck2,
+  MessagesSquare,
+  Target,
+} from "lucide-react";
+
+import Container from "@/components/ui/Container";
+import SectionHeading from "@/components/ui/SectionHeading";
+import ScrollReveal from "@/components/animations/ScrollReveal";
+
+const reasons = [
+  {
+    title: "Thoughtful Selection",
+    description:
+      "Property options selected around your preferences, requirements and budget.",
+    icon: Compass,
+  },
+  {
+    title: "Clear Communication",
+    description:
+      "Understand the important details before making your property decision.",
+    icon: MessagesSquare,
+  },
+  {
+    title: "Informed Decisions",
+    description:
+      "A structured approach to evaluating properties and their documentation.",
+    icon: FileCheck2,
+  },
+  {
+    title: "Personalized Approach",
+    description:
+      "Your goals remain at the centre of the property discovery process.",
+    icon: Target,
+  },
+];
+
+export default function WhyChooseUs() {
+  return (
+    <section className="section-padding section-divider">
+      <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+        <SectionHeading
+          number="08"
+          eyebrow="Why ZAMEEN"
+          title="Built on better foundations."
+          description="A property decision deserves clarity, consideration and an approach that puts your needs first."
+        />
+
+        <div className="grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2">
+          {reasons.map((reason, index) => {
+            const Icon = reason.icon;
+
+            return (
+              <ScrollReveal
+                key={reason.title}
+                delay={index * 0.08}
+                className="bg-[#141414] p-7"
+              >
+                <Icon size={35} strokeWidth={1} />
+
+                <h3 className="mt-6 font-serif text-3xl">
+                  {reason.title}
+                </h3>
+
+                <p className="mt-3 text-sm leading-7 text-white/50">
+                  {reason.description}
+                </p>
+              </ScrollReveal>
+            );
+          })}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\components\architectural\ArchitecturalFrame.tsx
+==================================================
+
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
+
+interface ArchitecturalFrameProps {
+  children: ReactNode;
+  className?: string;
+}
+
+export default function ArchitecturalFrame({
+  children,
+  className,
+}: ArchitecturalFrameProps) {
+  return (
+    <div
+      className={cn(
+        "blueprint-frame",
+        className
+      )}
+    >
+      {children}
+    </div>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\components\architectural\BlueprintGrid.tsx
+==================================================
+
+import { cn } from "@/lib/utils";
+
+interface BlueprintGridProps {
+  className?: string;
+}
+
+export default function BlueprintGrid({
+  className,
+}: BlueprintGridProps) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "blueprint-grid pointer-events-none absolute inset-0",
+        className
+      )}
+    />
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\components\architectural\BuildingBlueprint.tsx
+==================================================
+
+"use client";
+
+import { useRef } from "react";
+import { gsap, useGSAP } from "@/lib/gsap";
+
+interface BuildingBlueprintProps {
+  floors?: number;
+}
+
+export default function BuildingBlueprint({
+  floors = 6,
+}: BuildingBlueprintProps) {
+  const ref = useRef<SVGSVGElement>(null);
+
+  useGSAP(
+    () => {
+      if (
+        window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches
+      ) {
+        return;
+      }
+
+      const floorGroups =
+        ref.current?.querySelectorAll("[data-floor]");
+
+      if (!floorGroups?.length) return;
+
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: ref.current,
+          start: "top 85%",
+          end: "bottom 30%",
+          scrub: 1,
+        },
+      });
+
+      floorGroups.forEach((floor) => {
+        const paths =
+          floor.querySelectorAll<SVGGeometryElement>(
+            "path, rect, line"
+          );
+
+        paths.forEach((path) => {
+          const length = path.getTotalLength();
+
+          gsap.set(path, {
+            strokeDasharray: length,
+            strokeDashoffset: length,
+          });
+        });
+
+        timeline.to(paths, {
+          strokeDashoffset: 0,
+          duration: 0.5,
+          stagger: 0.025,
+          ease: "none",
+        });
+      });
+    },
+    {
+      scope: ref,
+      dependencies: [floors],
+      revertOnUpdate: true,
+    }
+  );
+
+  return (
+    <svg
+      ref={ref}
+      viewBox="0 0 440 500"
+      className="blueprint-svg"
+      role="img"
+      aria-label="Architectural drawing of a multi-storey building"
+    >
+      <g
+        fill="none"
+        stroke="white"
+        strokeWidth="0.9"
+      >
+        <path d="M60 450 H275 L390 388 H175 Z" />
+
+        <path d="M60 450 V462 H275 L390 400 V388" />
+
+        {Array.from(
+          {
+            length: Math.max(1, Math.min(floors, 7)),
+          },
+          (_, index) => (
+            <g
+              key={index}
+              data-floor={index}
+              transform={`translate(0 ${-index * 49})`}
+            >
+              <path d="M80 397 H265 V447 H80 Z" />
+
+              <path d="M265 397 L370 340 V390 L265 447 Z" />
+
+              <path d="M80 397 L185 340 H370" />
+
+              <path d="M73 397 H270 L378 338 H181 Z" />
+
+              <path d="M73 397 V403 H270 L378 344 V338" />
+
+              {Array.from(
+                { length: 6 },
+                (_, windowIndex) => (
+                  <g key={windowIndex}>
+                    <rect
+                      x={89 + windowIndex * 28}
+                      y="408"
+                      width="22"
+                      height="30"
+                    />
+
+                    <path
+                      d={`M${100 + windowIndex * 28} 408 V438`}
+                    />
+                  </g>
+                )
+              )}
+
+              {Array.from(
+                { length: 4 },
+                (_, windowIndex) => (
+                  <path
+                    key={windowIndex}
+                    d={`M${275 + windowIndex * 22}
+                        ${405 - windowIndex * 12}
+                        l16 -9 v28 l-16 9 Z`}
+                  />
+                )
+              )}
+            </g>
+          )
+        )}
+      </g>
+
+      <text
+        x="60"
+        y="488"
+        className="blueprint-measurement"
+      >
+        STRUCTURAL ELEVATION / 003
+      </text>
+    </svg>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\components\architectural\Crosshair.tsx
+==================================================
+
+interface CrosshairProps {
+  x: number;
+  y: number;
+  size?: number;
+}
+
+export default function Crosshair({
+  x,
+  y,
+  size = 6,
+}: CrosshairProps) {
+  return (
+    <g
+      stroke="currentColor"
+      strokeWidth="0.6"
+      opacity="0.5"
+    >
+      <line
+        x1={x - size}
+        y1={y}
+        x2={x + size}
+        y2={y}
+      />
+
+      <line
+        x1={x}
+        y1={y - size}
+        x2={x}
+        y2={y + size}
+      />
+    </g>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\components\architectural\DimensionLine.tsx
+==================================================
+
+interface DimensionLineProps {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  label: string;
+}
+
+export default function DimensionLine({
+  x1,
+  y1,
+  x2,
+  y2,
+  label,
+}: DimensionLineProps) {
+  const angle = Math.atan2(y2 - y1, x2 - x1);
+
+  const dx = Math.sin(angle) * 5;
+  const dy = Math.cos(angle) * 5;
+
+  const middleX = (x1 + x2) / 2;
+  const middleY = (y1 + y2) / 2;
+
+  const rotation = (angle * 180) / Math.PI;
+
+  return (
+    <g opacity="0.65">
+      <g
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="0.6"
+      >
+        <path d={`M${x1} ${y1}L${x2} ${y2}`} />
+
+        <path
+          d={`M${x1 - dx} ${y1 + dy}L${x1 + dx} ${y1 - dy}`}
+        />
+
+        <path
+          d={`M${x2 - dx} ${y2 + dy}L${x2 + dx} ${y2 - dy}`}
+        />
+      </g>
+
+      <text
+        x={middleX}
+        y={middleY - 7}
+        textAnchor="middle"
+        transform={`rotate(${rotation} ${middleX} ${middleY})`}
+        className="blueprint-measurement"
+      >
+        {label}
+      </text>
+    </g>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\components\architectural\FloorPlan.tsx
+==================================================
+
+import DimensionLine from "./DimensionLine";
+import Crosshair from "./Crosshair";
+
+export default function FloorPlan() {
+  return (
+    <svg
+      viewBox="0 0 500 420"
+      className="blueprint-svg text-white"
+      role="img"
+      aria-label="Illustrative architectural floor plan"
+    >
+      <g
+        stroke="currentColor"
+        fill="none"
+        strokeWidth="1"
+      >
+        {/* Exterior walls */}
+        <path d="M65 55 H435 V350 H65 Z" />
+
+        <path d="M72 62 H428 V343 H72 Z" />
+
+        {/* Interior walls */}
+        <path d="M65 190 H435" />
+
+        <path d="M65 196 H435" />
+
+        <path d="M250 55 V150" />
+
+        <path d="M256 55 V150" />
+
+        <path d="M220 196 V350" />
+
+        <path d="M226 196 V350" />
+
+        <path d="M325 196 V275 H435" />
+
+        <path d="M331 196 V269 H435" />
+
+        {/* Door openings */}
+        <path d="M250 190 V150" />
+
+        <path d="M210 190 A40 40 0 0 1 250 150" />
+
+        <path d="M220 240 H180" />
+
+        <path d="M180 240 A40 40 0 0 1 220 280" />
+
+        {/* Bedroom furniture */}
+        <rect x="90" y="80" width="100" height="75" />
+
+        <rect x="96" y="86" width="42" height="20" />
+
+        <rect x="142" y="86" width="42" height="20" />
+
+        <path d="M90 115 H190" />
+
+        <rect x="90" y="162" width="22" height="16" />
+
+        <rect x="168" y="162" width="22" height="16" />
+
+        {/* Living room */}
+        <rect x="280" y="78" width="120" height="35" />
+
+        <rect x="365" y="113" width="35" height="45" />
+
+        <rect x="292" y="132" width="55" height="30" />
+
+        {/* Kitchen */}
+        <path d="M85 215 H200 V245 H115 V330 H85 Z" />
+
+        <rect x="93" y="260" width="14" height="30" />
+
+        <circle cx="155" cy="230" r="7" />
+
+        <circle cx="178" cy="230" r="7" />
+
+        {/* Dining table */}
+        <rect x="248" y="220" width="60" height="80" />
+
+        {Array.from({ length: 3 }, (_, index) => (
+          <g key={index}>
+            <rect
+              x="235"
+              y={225 + index * 25}
+              width="12"
+              height="17"
+            />
+
+            <rect
+              x="309"
+              y={225 + index * 25}
+              width="12"
+              height="17"
+            />
+          </g>
+        ))}
+
+        {/* Bathroom */}
+        <rect x="345" y="210" width="65" height="35" />
+
+        <rect x="345" y="290" width="25" height="35" />
+
+        <circle cx="400" cy="310" r="15" />
+
+        {/* Windows */}
+        <path d="M100 55 H200 M100 58 H200" />
+
+        <path d="M290 55 H390 M290 58 H390" />
+
+        <path d="M65 220 V320 M68 220 V320" />
+
+        <path d="M435 80 V165 M432 80 V165" />
+      </g>
+
+      <g
+        fill="#aaa"
+        fontSize="9"
+        fontFamily="monospace"
+        textAnchor="middle"
+      >
+        <text x="155" y="175">BEDROOM</text>
+
+        <text x="345" y="180">LIVING</text>
+
+        <text x="155" y="320">KITCHEN</text>
+
+        <text x="278" y="330">DINING</text>
+
+        <text x="380" y="260">BATH</text>
+      </g>
+
+      <DimensionLine
+        x1={65}
+        y1={32}
+        x2={435}
+        y2={32}
+        label="15.20 M"
+      />
+
+      <DimensionLine
+        x1={40}
+        y1={350}
+        x2={40}
+        y2={55}
+        label="12.40 M"
+      />
+
+      <Crosshair x={65} y={55} />
+      <Crosshair x={435} y={350} />
+
+      <text
+        x="65"
+        y="385"
+        className="blueprint-measurement"
+      >
+        FLOOR PLAN / STUDY 002
+      </text>
+
+      <text
+        x="355"
+        y="385"
+        className="blueprint-measurement"
+      >
+        SCALE 1:100
+      </text>
+    </svg>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\components\architectural\HouseBlueprint.tsx
+==================================================
+
+import Crosshair from "./Crosshair";
+import DimensionLine from "./DimensionLine";
+
+export default function HouseBlueprint() {
+  return (
+    <svg
+      viewBox="0 0 700 560"
+      xmlns="http://www.w3.org/2000/svg"
+      className="blueprint-svg text-white"
+      role="img"
+      aria-label="Architectural perspective drawing of a modern two-storey villa"
+    >
+      {/* Foundation */}
+      <g
+        data-stage="foundation"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1"
+        strokeLinejoin="round"
+      >
+        <path d="M70 442 L420 442 L630 328 L280 328 Z" />
+
+        <path d="M70 442 V454 H420 L630 340 V328" />
+
+        <path d="M420 442 V454" />
+
+        <path d="M57 454 H420 L644 333" />
+
+        <path d="M45 466 H423 L658 339" />
+
+        <path d="M95 428 L435 428 L603 337" />
+
+        <path d="M110 416 L450 416" />
+
+        <path d="M280 328 L280 350" />
+      </g>
+
+      {/* Ground-floor structure */}
+      <g
+        data-stage="ground"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      >
+        <path d="M105 428 V275 H410 V428" />
+
+        <path d="M410 275 L600 172 V325 L410 428" />
+
+        <path d="M105 275 L295 172 H600" />
+
+        <path d="M115 428 V285 H400 V428" />
+
+        <path d="M295 172 V328" opacity="0.3" />
+
+        <path d="M105 275 H410" />
+
+        <path d="M105 428 H410" />
+
+        <path d="M600 172 V325" />
+
+        <path d="M105 428 L295 325" opacity="0.3" />
+      </g>
+
+      {/* Ground-floor slab */}
+      <g
+        data-stage="slab"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      >
+        <path d="M90 275 H420 L615 169 H285 Z" />
+
+        <path d="M90 275 V287 H420 L615 181 V169" />
+
+        <path d="M420 275 V287" />
+
+        <path d="M90 281 H420 L615 175" />
+      </g>
+
+      {/* First floor */}
+      <g
+        data-stage="upper"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      >
+        <path d="M135 275 V130 H440 V264" />
+
+        <path d="M440 130 L600 43 V177 L440 264" />
+
+        <path d="M135 130 L295 43 H600" />
+
+        <path d="M145 264 V140 H430 V264" />
+
+        <path d="M295 43 V169" opacity="0.25" />
+
+        <path d="M135 130 H440" />
+
+        <path d="M135 264 H440" />
+      </g>
+
+      {/* Flat roof */}
+      <g
+        data-stage="roof"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinejoin="round"
+      >
+        <path d="M120 130 H450 L615 40 H285 Z" />
+
+        <path d="M120 130 V142 H450 L615 52 V40" />
+
+        <path d="M450 130 V142" />
+
+        <path d="M135 122 H445 L595 40" />
+
+        <path d="M120 136 H450 L615 46" />
+
+        <path d="M285 40 L285 32 H615 V40" />
+
+        <path d="M285 32 L120 122 V130" />
+      </g>
+
+      {/* Ground-floor windows and doors */}
+      <g
+        data-stage="openings"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="0.9"
+      >
+        <path d="M125 300 H225 V415 H125 Z" />
+
+        <path d="M132 307 H218 V408 H132 Z" />
+
+        <path d="M175 307 V408" />
+
+        <path d="M132 357 H218" />
+
+        <path d="M245 300 H315 V428 H245 Z" />
+
+        <path d="M252 307 H308 V428 H252 Z" />
+
+        <path d="M280 307 V428" />
+
+        <path d="M270 365 V380" />
+
+        <path d="M290 365 V380" />
+
+        <path d="M330 300 H395 V415 H330 Z" />
+
+        <path d="M337 307 H388 V408 H337 Z" />
+
+        <path d="M362 307 V408" />
+
+        <path d="M337 357 H388" />
+
+        {/* Side elevation glazing */}
+        <path d="M430 286 L485 256 V380 L430 410 Z" />
+
+        <path d="M437 290 L478 268 V375 L437 398 Z" />
+
+        <path d="M457 279 V386" />
+
+        <path d="M437 344 L478 322" />
+
+        <path d="M500 248 L575 207 V331 L500 372 Z" />
+
+        <path d="M507 252 L568 219 V326 L507 359 Z" />
+
+        <path d="M537 235 V343" />
+
+        <path d="M507 306 L568 273" />
+
+        {/* Upper-floor glazing */}
+        <path d="M155 154 H275 V250 H155 Z" />
+
+        <path d="M162 161 H268 V243 H162 Z" />
+
+        <path d="M197 161 V243" />
+
+        <path d="M233 161 V243" />
+
+        <path d="M162 202 H268" />
+
+        <path d="M295 154 H420 V250 H295 Z" />
+
+        <path d="M302 161 H413 V243 H302 Z" />
+
+        <path d="M339 161 V243" />
+
+        <path d="M376 161 V243" />
+
+        <path d="M302 202 H413" />
+
+        <path d="M458 143 L520 109 V210 L458 244 Z" />
+
+        <path d="M465 147 L513 121 V205 L465 231 Z" />
+
+        <path d="M489 134 V218" />
+
+        <path d="M535 101 L583 75 V176 L535 202 Z" />
+
+        <path d="M542 105 L576 87 V171 L542 189 Z" />
+      </g>
+
+      {/* Balcony */}
+      <g
+        data-stage="details"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="0.8"
+      >
+        <path d="M110 268 H440 L605 178" />
+
+        <path d="M110 220 H440 L605 130" />
+
+        <path d="M110 220 V268" />
+
+        <path d="M440 220 V268" />
+
+        <path d="M605 130 V178" />
+
+        <path d="M110 224 H440 L605 134" />
+
+        {Array.from({ length: 11 }, (_, index) => (
+          <path
+            key={`balcony-${index}`}
+            d={`M${140 + index * 27} 220 V268`}
+          />
+        ))}
+
+        {Array.from({ length: 5 }, (_, index) => (
+          <path
+            key={`side-balcony-${index}`}
+            d={`M${465 + index * 27} ${206 - index * 15}
+                V${254 - index * 15}`}
+          />
+        ))}
+
+        {/* Entrance steps */}
+        <path d="M230 428 H325 L350 441 H205 Z" />
+
+        <path d="M205 441 V447 H350 V441" />
+
+        <path d="M195 447 H360 V454 H195 Z" />
+
+        {/* Roof details */}
+        <path d="M180 100 L290 40 H390 L280 100 Z" />
+
+        <path d="M180 100 V108 H280 L390 48 V40" />
+
+        {/* Subtle glazing reflection lines */}
+        <path
+          d="M164 240 L230 163 M305 239 L365 163"
+          opacity="0.3"
+        />
+
+        <path
+          d="M135 402 L210 315 M343 400 L385 350"
+          opacity="0.3"
+        />
+
+        {/* Architectural construction lines */}
+        <path
+          d="M135 130 V20 M440 130 V20
+             M105 428 V500 M410 428 V500
+             M600 43 H660 M600 325 H660"
+          strokeDasharray="4 5"
+          opacity="0.35"
+        />
+      </g>
+
+      {/* Measurements */}
+      <g data-stage="measurements">
+        <DimensionLine
+          x1={105}
+          y1={492}
+          x2={410}
+          y2={492}
+          label="15.20 M"
+        />
+
+        <DimensionLine
+          x1={42}
+          y1={428}
+          x2={42}
+          y2={130}
+          label="8.60 M"
+        />
+
+        <DimensionLine
+          x1={135}
+          y1={22}
+          x2={440}
+          y2={22}
+          label="12.40 M"
+        />
+
+        <DimensionLine
+          x1={445}
+          y1={485}
+          x2={655}
+          y2={371}
+          label="10.80 M"
+        />
+
+        <Crosshair x={70} y={442} />
+        <Crosshair x={420} y={442} />
+        <Crosshair x={630} y={328} />
+        <Crosshair x={120} y={130} />
+
+        <text
+          x="485"
+          y="500"
+          className="blueprint-measurement"
+        >
+          ELEVATION / 01
+        </text>
+
+        <text
+          x="485"
+          y="518"
+          className="blueprint-measurement"
+        >
+          SCALE / 1:100
+        </text>
+
+        <text
+          x="70"
+          y="540"
+          className="blueprint-measurement"
+        >
+          ARCHITECTURAL STUDY — ZAMEEN
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\components\architectural\SectionConnector.tsx
+==================================================
+
+import DrawSVG from "@/components/animations/DrawSVG";
+
+interface SectionConnectorProps {
+  reverse?: boolean;
+}
+
+export default function SectionConnector({
+  reverse = false,
+}: SectionConnectorProps) {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14"
+    >
+      <DrawSVG
+        start="top 95%"
+        end="bottom 65%"
+      >
+        <svg
+          viewBox="0 0 1200 70"
+          className="w-full text-white/35"
+        >
+          <g
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="0.8"
+            transform={
+              reverse
+                ? "translate(1200 0) scale(-1 1)"
+                : undefined
+            }
+          >
+            <path d="M0 0 V20 H400 L450 50 H1200 V70" />
+
+            <path d="M400 15 V25" />
+
+            <path d="M445 50 H455" />
+          </g>
+        </svg>
+      </DrawSVG>
+    </div>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\components\animations\AnimatedBorder.tsx
+==================================================
+
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
+
+interface AnimatedBorderProps {
+  children: ReactNode;
+  className?: string;
+}
+
+export default function AnimatedBorder({
+  children,
+  className,
+}: AnimatedBorderProps) {
+  return (
+    <div
+      className={cn(
+        "group relative border border-white/10",
+        className
+      )}
+    >
+      <span className="pointer-events-none absolute left-0 top-0 z-10 h-px w-0 bg-white transition-all duration-500 group-hover:w-full" />
+
+      <span className="pointer-events-none absolute bottom-0 right-0 z-10 h-px w-0 bg-white transition-all duration-500 group-hover:w-full" />
+
+      <span className="pointer-events-none absolute left-0 top-0 z-10 h-0 w-px bg-white transition-all duration-500 group-hover:h-full" />
+
+      <span className="pointer-events-none absolute bottom-0 right-0 z-10 h-0 w-px bg-white transition-all duration-500 group-hover:h-full" />
+
+      {children}
+    </div>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\components\animations\Counter.tsx
+==================================================
+
+"use client";
+
+import { useRef } from "react";
+import { gsap, useGSAP } from "@/lib/gsap";
+
+interface CounterProps {
+  value: number;
+  suffix?: string;
+  className?: string;
+}
+
+export default function Counter({
+  value,
+  suffix = "",
+  className,
+}: CounterProps) {
+  const ref = useRef<HTMLSpanElement>(null);
+
+  useGSAP(
+    () => {
+      if (
+        window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches
+      ) {
+        return;
+      }
+
+      const counter = { value: 0 };
+
+      gsap.to(counter, {
+        value,
+        duration: 1.8,
+        ease: "power2.out",
+        onUpdate: () => {
+          if (ref.current) {
+            ref.current.textContent =
+              Math.round(counter.value).toLocaleString(
+                "en-IN"
+              ) + suffix;
+          }
+        },
+        scrollTrigger: {
+          trigger: ref.current,
+          start: "top 90%",
+          once: true,
+        },
+      });
+    },
+    {
+      scope: ref,
+      dependencies: [value, suffix],
+      revertOnUpdate: true,
+    }
+  );
+
+  return (
+    <span ref={ref} className={className}>
+      {value.toLocaleString("en-IN")}
+      {suffix}
+    </span>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\components\animations\DrawSVG.tsx
+==================================================
+
+"use client";
+
+import { useRef } from "react";
+import type { ReactNode } from "react";
+
+import { gsap, useGSAP } from "@/lib/gsap";
+
+interface DrawSVGProps {
+  children: ReactNode;
+  className?: string;
+  start?: string;
+  end?: string;
+}
+
+export default function DrawSVG({
+  children,
+  className,
+  start = "top 85%",
+  end = "bottom 40%",
+}: DrawSVGProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      if (
+        window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches
+      ) {
+        return;
+      }
+
+      const paths =
+        containerRef.current?.querySelectorAll<SVGGeometryElement>(
+          "path, line, rect, polyline, polygon, circle"
+        );
+
+      if (!paths?.length) return;
+
+      paths.forEach((path) => {
+        const length = path.getTotalLength();
+
+        gsap.set(path, {
+          strokeDasharray: length,
+          strokeDashoffset: length,
+        });
+      });
+
+      gsap.to(paths, {
+        strokeDashoffset: 0,
+        stagger: 0.025,
+        ease: "none",
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start,
+          end,
+          scrub: 1,
+        },
+      });
+    },
+    {
+      scope: containerRef,
+      dependencies: [start, end],
+      revertOnUpdate: true,
+    }
+  );
+
+  return (
+    <div ref={containerRef} className={className}>
+      {children}
+    </div>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\components\animations\ImageReveal.tsx
+==================================================
+
+"use client";
+
+import { useRef } from "react";
+import type { ReactNode } from "react";
+
+import { gsap, useGSAP } from "@/lib/gsap";
+
+interface ImageRevealProps {
+  children: ReactNode;
+  className?: string;
+}
+
+export default function ImageReveal({
+  children,
+  className,
+}: ImageRevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      if (
+        window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches
+      ) {
+        return;
+      }
+
+      gsap.fromTo(
+        ref.current,
+        {
+          clipPath: "inset(0 100% 0 0)",
+        },
+        {
+          clipPath: "inset(0 0% 0 0)",
+          duration: 1.1,
+          ease: "power3.inOut",
+          scrollTrigger: {
+            trigger: ref.current,
+            start: "top 90%",
+            once: true,
+          },
+        }
+      );
+    },
+    {
+      scope: ref,
+    }
+  );
+
+  return (
+    <div ref={ref} className={className}>
+      {children}
+    </div>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\components\animations\ScrollReveal.tsx
+==================================================
+
+"use client";
+
+import { useRef } from "react";
+import type { ReactNode } from "react";
+
+import { gsap, useGSAP } from "@/lib/gsap";
+
+interface ScrollRevealProps {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}
+
+export default function ScrollReveal({
+  children,
+  className,
+  delay = 0,
+}: ScrollRevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      if (
+        window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches
+      ) {
+        return;
+      }
+
+      gsap.fromTo(
+        ref.current,
+        {
+          opacity: 0,
+          y: 30,
+        },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          delay,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: ref.current,
+            start: "top 90%",
+            once: true,
+          },
+        }
+      );
+    },
+    {
+      scope: ref,
+    }
+  );
+
+  return (
+    <div ref={ref} className={className}>
+      {children}
+    </div>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\components\animations\TextReveal.tsx
+==================================================
+
+"use client";
+
+import { useRef } from "react";
+
+import { gsap, useGSAP } from "@/lib/gsap";
+
+interface TextRevealProps {
+  text: string;
+  className?: string;
+}
+
+export default function TextReveal({
+  text,
+  className,
+}: TextRevealProps) {
+  const ref = useRef<HTMLSpanElement>(null);
+
+  useGSAP(
+    () => {
+      if (
+        window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches
+      ) {
+        return;
+      }
+
+      const words =
+        ref.current?.querySelectorAll("[data-word]");
+
+      if (!words?.length) return;
+
+      gsap.from(words, {
+        yPercent: 110,
+        opacity: 0,
+        stagger: 0.06,
+        duration: 0.8,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ref.current,
+          start: "top 90%",
+          once: true,
+        },
+      });
+    },
+    {
+      scope: ref,
+    }
+  );
+
+  return (
+    <span
+      ref={ref}
+      className={className}
+      aria-label={text}
+    >
+      {text.split(" ").map((word, index) => (
+        <span
+          key={index}
+          aria-hidden="true"
+          className="inline-block overflow-hidden align-bottom"
+        >
+          <span
+            data-word
+            className="inline-block"
+          >
+            {word}
+          </span>
+
+          {"\u00A0"}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\hooks\useBodyScrollLock.ts
+==================================================
+
+"use client";
+
+import { useEffect } from "react";
+
+export default function useBodyScrollLock(
+  locked: boolean
+) {
+  useEffect(() => {
+    if (!locked) return;
+
+    const previousOverflow =
+      document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow =
+        previousOverflow;
+    };
+  }, [locked]);
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\hooks\useMediaQuery.ts
+==================================================
+
+
+==================================================
+FILE: D:\zameen\frontend\src\hooks\useReducedMotion.ts
+==================================================
+
+
+==================================================
+FILE: D:\zameen\frontend\src\hooks\useScrollProgress.ts
+==================================================
+
+
+==================================================
+FILE: D:\zameen\frontend\src\styles\animations.css
+==================================================
+
+@keyframes menu-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-appear {
+  animation: menu-appear 300ms ease-out both;
+}
+
+@keyframes scroll-indicator {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.scroll-indicator {
+  animation: scroll-indicator 2s ease-in-out infinite;
+}
+
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  position: absolute;
+  content: "";
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease;
+}
+
+.link-underline:hover::after {
+  transform: scaleX(1);
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\styles\blueprint.css
+==================================================
+
+/* =========================================
+   ARCHITECTURAL GRID
+========================================= */
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      var(--grid-line) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      var(--grid-line) 1px,
+      transparent 1px
+    );
+
+  background-size: 40px 40px;
+}
+
+.blueprint-grid-small {
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 20px 20px;
+}
+
+
+/* =========================================
+   ARCHITECTURAL FRAME
+========================================= */
+
+.blueprint-frame {
+  position: relative;
+  border: 1px solid var(--border);
+}
+
+.blueprint-frame::before,
+.blueprint-frame::after {
+  position: absolute;
+  content: "";
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.blueprint-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid white;
+  border-left: 1px solid white;
+}
+
+.blueprint-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid white;
+  border-right: 1px solid white;
+}
+
+
+/* =========================================
+   GLOBAL BLUEPRINT SVG
+========================================= */
+
+.blueprint-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.blueprint-svg path,
+.blueprint-svg line,
+.blueprint-svg polyline,
+.blueprint-svg rect {
+  vector-effect: non-scaling-stroke;
+}
+
+
+/* =========================================
+   ARCHITECTURAL MEASUREMENTS
+========================================= */
+
+.blueprint-measurement {
+  font-family:
+    var(--font-ibm-mono),
+    monospace;
+
+  font-size: 9px;
+  fill: #aaaaaa;
+  letter-spacing: 0.06em;
+}
+
+
+/* =========================================
+   ARCHITECTURAL IMAGES
+========================================= */
+
+.architectural-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.architectural-image img {
+  transition:
+    transform 700ms
+    cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.architectural-image:hover img {
+  transform: scale(1.04);
+}
+
+
+/* =========================================
+   ZAMEEN HERO
+========================================= */
+
+.zameen-hero {
+  position: relative;
+  background: var(--background);
+}
+
+.zameen-hero-sticky {
+  position: relative;
+
+  min-height:
+    calc(100svh - var(--navbar-height));
+
+  overflow: hidden;
+}
+
+
+/* =========================================
+   HERO BLUEPRINT CANVAS
+========================================= */
+
+.zameen-hero-animation {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.zameen-blueprint-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 700 / 560;
+}
+
+.zameen-blueprint-canvas > .blueprint-svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+}
+
+
+/* =========================================
+   CLEAN SVG INITIAL STATE
+
+   Hide entire construction groups before
+   JavaScript or GSAP initializes.
+========================================= */
+
+.zameen-blueprint-canvas [data-stage] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+
+/* =========================================
+   HERO SVG STROKE CORRECTION
+
+   Disable non-scaling strokes only for
+   the animated hero blueprint.
+
+   Other website blueprints remain unchanged.
+========================================= */
+
+.zameen-blueprint-canvas .blueprint-svg path,
+.zameen-blueprint-canvas .blueprint-svg line,
+.zameen-blueprint-canvas .blueprint-svg polyline,
+.zameen-blueprint-canvas .blueprint-svg polygon,
+.zameen-blueprint-canvas .blueprint-svg rect,
+.zameen-blueprint-canvas .blueprint-svg circle,
+.zameen-blueprint-canvas .blueprint-svg ellipse {
+  vector-effect: none;
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+}
+
+
+/* =========================================
+   INITIAL PLACEHOLDER
+========================================= */
+
+[data-blueprint-placeholder] {
+  opacity: 1;
+  visibility: visible;
+  user-select: none;
+}
+
+
+/* =========================================
+   DESKTOP SCROLL EXPERIENCE
+========================================= */
+
+/* =========================================
+   DESKTOP PINNED SCROLL EXPERIENCE
+========================================= */
+
+@media (min-width: 1024px) and (min-height: 720px) {
+  .zameen-hero {
+    position: relative;
+    height: auto;
+  }
+
+  .zameen-hero-sticky {
+    position: relative;
+
+    top: auto;
+
+    height: calc(
+      100svh - var(--navbar-height)
+    );
+
+    min-height: 0;
+
+    width: 100%;
+
+    overflow: hidden;
+  }
+
+  .zameen-blueprint-canvas {
+    max-height: calc(
+      100svh - var(--navbar-height) - 190px
+    );
+
+    width: 100%;
+  }
+}
+
+
+/* =========================================
+   MOBILE AND SHORT DESKTOP SCREENS
+
+   Show a complete architectural drawing
+   instead of forcing long sticky scrolling.
+========================================= */
+
+@media (max-width: 1023px), (max-height: 719px) {
+  .zameen-hero {
+    height: auto;
+  }
+
+  .zameen-hero-sticky {
+    position: relative;
+    top: auto;
+    height: auto;
+  }
+
+  .zameen-blueprint-canvas [data-stage] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  [data-blueprint-placeholder] {
+    display: none;
+  }
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .zameen-hero {
+    height: auto;
+  }
+
+  .zameen-hero-sticky {
+    position: relative;
+    top: auto;
+    height: auto;
+  }
+
+  .zameen-blueprint-canvas [data-stage] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  [data-blueprint-placeholder] {
+    display: none;
+  }
+
+  .scroll-indicator {
+    animation: none;
+  }
+
+  .architectural-image img {
+    transition: none;
+  }
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\lib\gsap.ts
+==================================================
+
+"use client";
+
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+export { gsap, ScrollTrigger, useGSAP };
+
+==================================================
+FILE: D:\zameen\frontend\src\app\page.tsx
+==================================================
+
+import Hero from "@/sections/home/Hero";
+
+import PropertySearchSection from "@/sections/home/PropertySearchSection";
+import PropertyCategories from "@/sections/home/PropertyCategories";
+import FeaturedProperties from "@/sections/home/FeaturedProperties";
+
+import AboutSection from "@/sections/home/AboutSection";
+import ServicesSection from "@/sections/home/ServicesSection";
+import FeaturedProjects from "@/sections/home/FeaturedProjects";
+
+import StatisticsSection from "@/sections/home/StatisticsSection";
+import WhyChooseUs from "@/sections/home/WhyChooseUs";
+import TestimonialsSection from "@/sections/home/TestimonialSection";
+import ContactCTA from "@/sections/home/ContactCTA";
+
+import SectionConnector from "@/components/architectural/SectionConnector";
+
+export default function HomePage() {
+  return (
+    <main>
+      {/* 01 — Architectural hero */}
+      <Hero />
+
+      {/* 02 — Property finder */}
+      <PropertySearchSection />
+
+      {/* 03 — Property categories */}
+      <PropertyCategories />
+
+      {/* 04 — Featured properties */}
+      <FeaturedProperties />
+
+      <SectionConnector />
+
+      {/* 05 — About ZAMEEN */}
+      <AboutSection />
+
+      {/* 06 — Floor-by-floor services */}
+      <ServicesSection />
+
+      <SectionConnector reverse />
+
+      {/* 07 — Featured projects */}
+      <FeaturedProjects />
+
+      {/* Property statistics */}
+      <StatisticsSection />
+
+      {/* 08 — Why ZAMEEN */}
+      <WhyChooseUs />
+
+      {/* 09 — Client testimonials */}
+      <TestimonialsSection />
+
+      <SectionConnector />
+
+      {/* 10 — Contact */}
+      <ContactCTA />
+    </main>
+  );
+}
+
+==================================================
+FILE: D:\zameen\frontend\src\app\globals.css
+==================================================
+
+@import "tailwindcss";
+@import "../styles/blueprint.css";
+@import "../styles/animations.css";
+
+:root {
+  --background: #141414;
+  --surface: #1c1c1c;
+  --surface-light: #242424;
+  --foreground: #ffffff;
+  --text-secondary: #b0b0b0;
+  --text-muted: #858585;
+  --border: rgba(255, 255, 255, 0.12);
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --blueprint-line: rgba(255, 255, 255, 0.85);
+  --navbar-height: 88px;
+  --container-width: 1440px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --font-sans: var(--font-manrope);
+  --font-serif: var(--font-cormorant);
+  --font-mono: var(--font-ibm-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  scroll-padding-top: var(--navbar-height);
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-manrope), Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 5px;
+}
+
+::selection {
+  background: #ffffff;
+  color: #141414;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.section-padding {
+  padding-block: clamp(64px, 9vw, 128px);
+}
+
+.section-divider {
+  border-top: 1px solid var(--border);
+}
+
+.architectural-heading {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(42px, 5vw, 76px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.architectural-label {
+  font-family: var(--font-ibm-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.form-field {
+  width: 100%;
+  min-height: 50px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: white;
+  padding: 14px 16px;
+  border-radius: 0;
+}
+
+.form-field::placeholder {
+  color: var(--text-muted);
+}
+
+.form-field:focus {
+  outline: none;
+  border-color: #ffffff;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --navbar-height: 76px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
