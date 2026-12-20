@@ -13,7 +13,7 @@ export const properties: Property[] = [
     area: 4200,
     bedrooms: 4,
     bathrooms: 5,
-    image: "/images/properties/property-placeholder.svg",
+    image: "/images/properties/apartment-01.png",
     featured: true,
     description:
       "A contemporary residence defined by clean architectural lines, generous living spaces and thoughtful design.",
@@ -36,7 +36,7 @@ export const properties: Property[] = [
     area: 2100,
     bedrooms: 3,
     bathrooms: 3,
-    image: "/images/properties/property-placeholder.svg",
+    image: "/images/properties/commercial-01.png",
     featured: true,
     description:
       "A spacious modern apartment designed around comfort, natural light and everyday convenience.",
@@ -59,7 +59,7 @@ export const properties: Property[] = [
     area: 2800,
     bedrooms: 0,
     bathrooms: 2,
-    image: "/images/properties/property-placeholder.svg",
+    image: "/images/properties/villa-01.png",
     featured: true,
     description:
       "A contemporary commercial space suited to ambitious businesses and modern working environments.",
@@ -82,7 +82,7 @@ export const properties: Property[] = [
     area: 3500,
     bedrooms: 4,
     bathrooms: 4,
-    image: "/images/properties/property-placeholder.svg",
+    image: "/images/properties/villa-02.png",
     featured: false,
     description:
       "An elegant private residence with generous outdoor spaces and contemporary architectural detailing.",
@@ -105,7 +105,7 @@ export const properties: Property[] = [
     area: 1450,
     bedrooms: 2,
     bathrooms: 2,
-    image: "/images/properties/property-placeholder.svg",
+    image: "/images/properties/villa-03.png",
     featured: false,
     description:
       "A thoughtfully designed rental apartment offering convenient access to urban amenities.",
@@ -127,7 +127,7 @@ export const properties: Property[] = [
     area: 2400,
     bedrooms: 0,
     bathrooms: 0,
-    image: "/images/properties/property-placeholder.svg",
+    image: "/images/properties/villa-04.png",
     featured: false,
     description:
       "An opportunity to create a personalized residential space in a peaceful setting.",

@@ -6,7 +6,7 @@ export const projects: Project[] = [
     slug: "zameen-residences",
     title: "ZAMEEN Residences",
     location: "Gurugram",
-    image: "/images/projects/project-placeholder.svg",
+    image: "/images/projects/villa1.png",
     category: "Residential",
     status: "Concept Project",
     description:
@@ -17,7 +17,7 @@ export const projects: Project[] = [
     slug: "the-urban-axis",
     title: "The Urban Axis",
     location: "Noida",
-    image: "/images/projects/project-placeholder.svg",
+    image: "/images/projects/vill2.png",
     category: "Commercial",
     status: "Concept Project",
     description:
@@ -28,7 +28,7 @@ export const projects: Project[] = [
     slug: "the-terrace-collection",
     title: "The Terrace Collection",
     location: "Dehradun",
-    image: "/images/projects/project-placeholder.svg",
+    image: "/images/projects/villa-04.png",
     category: "Luxury Villas",
     status: "Concept Project",
     description:

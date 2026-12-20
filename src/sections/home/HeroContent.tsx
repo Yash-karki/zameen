@@ -1,4 +1,7 @@
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+} from "lucide-react";
 
 import Button from "@/components/ui/Button";
 import SectionLabel from "@/components/ui/SectionLabel";
@@ -25,8 +28,11 @@ export default function HeroContent() {
         Your next address begins with ZAMEEN.
       </p>
 
-      <div className="mt-9 flex flex-wrap gap-3 ">
-        <Button href="/#properties" className="text-black">
+      <div className="mt-9 flex flex-wrap gap-3">
+        <Button
+          href="/properties"
+          variant="primary"
+        >
           Explore Properties
 
           <ArrowUpRight
@@ -36,7 +42,7 @@ export default function HeroContent() {
         </Button>
 
         <Button
-          href="/#contact"
+          href="/contact"
           variant="outline"
         >
           Contact Us
@@ -44,7 +50,7 @@ export default function HeroContent() {
       </div>
 
       <div className="mt-12 hidden items-center gap-4 lg:flex">
-        <div className="flex size-10 items-center justify-center border border-white/20 ">
+        <div className="flex size-10 items-center justify-center border border-white/20">
           <ArrowDownRight
             size={18}
             strokeWidth={1}
